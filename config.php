@@ -11,16 +11,16 @@ declare(strict_types=1);
 /* ------------------------------------------------------------------ */
 define('DB_HOST', 'localhost');        // على الاستضافة المشتركة غالبًا localhost
 define('DB_PORT', 3306);
-define('DB_NAME', 'fund_cms');
-define('DB_USER', 'fund_user');
-define('DB_PASS', 'Fund#Pass2026');
+define('DB_NAME', 'daman_site');
+define('DB_USER', 'root');
+define('DB_PASS', 'RootPass');
 define('DB_CHARSET', 'utf8mb4');
 
 /* ------------------------------------------------------------------ */
 /* إعدادات الموقع                                                      */
 /* ------------------------------------------------------------------ */
 // الرابط الأساسي للموقع بدون شرطة مائلة في النهاية. مثال: https://example.gov.sa
-define('BASE_URL', 'http://localhost:8000');
+define('BASE_URL', 'http://localhost:8080/Daman-Site');
 
 // مسار الجذر الفعلي للملفات على القرص
 define('ROOT_PATH', __DIR__);
