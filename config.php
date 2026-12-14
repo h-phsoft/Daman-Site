@@ -34,7 +34,7 @@ define('ROOT_PATH', __DIR__);
 // جذر مجلد الرفع على القرص، ورابطه النسبي بالنسبة إلى BASE_URL
 define('UPLOAD_PATH', ROOT_PATH . '/uploads');
 define('UPLOAD_URL', 'uploads');
-define('UPLOAD_MAX_SIZE', 5 * 1024 * 1024); // 5MB
+define('UPLOAD_MAX_SIZE', 100 * 1024 * 1024); // 100MB
 
 // مجلد كل نوع محتوى داخل مجلد الرفع (النوع => المجلد)
 const UPLOAD_DIRS = [
