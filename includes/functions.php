@@ -444,9 +444,36 @@ function delete_upload(?string $stored, string $type): void
 /* رؤوس الأمان                                                        */
 /* ================================================================== */
 
+/**
+ * تحويل الزائر إلى نطاق BASE_URL إن فتح الموقع بنطاق يختلف عنه بـ www فقط.
+ * الروابط والأصول تُبنى من BASE_URL، وسياسة CSP تسمح بـ 'self' فقط، فلو بقي
+ * الزائر على www.example.com لحظر المتصفح ملفات CSS/JS/الخطوط من example.com
+ * وظهر الموقع بلا تنسيق (وتنفصل الجلسة والكوكي بين النطاقين كذلك).
+ */
+function redirect_to_canonical_host(): void
+{
+    if (headers_sent() || PHP_SAPI === 'cli') return;
+    $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
+    if ($method !== 'GET' && $method !== 'HEAD') return;
+
+    $canonical = strtolower((string)parse_url(BASE_URL, PHP_URL_HOST));
+    $current   = strtolower(preg_replace('/:\d+$/', '', (string)($_SERVER['HTTP_HOST'] ?? '')));
+    if ($canonical === '' || $current === '' || $current === $canonical) return;
+
+    $strip = static fn(string $h): string => str_starts_with($h, 'www.') ? substr($h, 4) : $h;
+    if ($strip($current) !== $strip($canonical)) return; // نطاق آخر تمامًا: لا نتدخل
+
+    $scheme = (string)parse_url(BASE_URL, PHP_URL_SCHEME) ?: 'https';
+    $port   = parse_url(BASE_URL, PHP_URL_PORT);
+    $uri    = (string)($_SERVER['REQUEST_URI'] ?? '/');
+    header('Location: ' . $scheme . '://' . $canonical . ($port ? ':' . $port : '') . $uri, true, 301);
+    exit;
+}
+
 function emit_security_headers(): void
 {
     if (headers_sent()) return;
+    redirect_to_canonical_host();
     header('X-Frame-Options: SAMEORIGIN');
     header('X-Content-Type-Options: nosniff');
     header('Referrer-Policy: strict-origin-when-cross-origin');
