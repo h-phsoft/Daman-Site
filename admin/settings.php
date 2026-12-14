@@ -136,7 +136,7 @@ require __DIR__ . '/_top.php';
             </span>
             <input type="file" id="s-<?= e($key) ?>" name="upload_<?= e($key) ?>" accept=".png,.jpg,.jpeg,.webp,.gif,.svg">
           </div>
-          <small style="color:var(--c-muted)"><?= e($BRAND_HINTS[$key]) ?> PNG / SVG / JPG / WebP حتى 5MB.</small>
+          <small style="color:var(--c-muted)"><?= e($BRAND_HINTS[$key]) ?> PNG / SVG / JPG / WebP حتى <?= upload_max_label() ?>.</small>
         </div>
       <?php endforeach; ?>
       <div>

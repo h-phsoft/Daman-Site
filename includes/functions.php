@@ -280,6 +280,12 @@ function normalize_url_input(string $url): string
 /* رفع الملفات (صور / PDF) مع فحص MIME وحجم وأسماء آمنة             */
 /* ================================================================== */
 
+/** الحد الأقصى لحجم الملف المرفوع بصيغة مقروءة (مثل 100MB) لعرضه في تلميحات النماذج */
+function upload_max_label(): string
+{
+    return round(UPLOAD_MAX_SIZE / 1048576) . "MB";
+}
+
 /**
  * @param string $field   اسم حقل الرفع في $_FILES
  * @param string $type    نوع المحتوى — مفتاح في UPLOAD_DIRS (config.php) يحدد المجلد

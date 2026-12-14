@@ -196,7 +196,7 @@ function admin_render_form(string $table, array $fields, ?array $row, string $re
             <?php endif; ?>
             <input type="file" id="fld-<?= e($name) ?>" name="upload_<?= e($name) ?>"
                    accept="<?= $f['type'] === 'file' ? '.pdf' : '.jpg,.jpeg,.png,.webp,.gif,.svg' ?>">
-            <small style="color:var(--c-muted)"><?= $f['type'] === 'file' ? 'PDF فقط حتى 10MB' : 'صور JPG/PNG/WebP/GIF/SVG حتى 5MB' ?></small>
+            <small style="color:var(--c-muted)"><?= $f['type'] === 'file' ? 'PDF فقط حتى ' . upload_max_label() : 'صور JPG/PNG/WebP/GIF/SVG حتى ' . upload_max_label() ?></small>
           <?php elseif ($f['type'] === 'date'): ?>
             <input type="date" id="fld-<?= e($name) ?>" name="<?= e($name) ?>" value="<?= e((string)$val) ?>">
           <?php elseif ($f['type'] === 'url'): ?>

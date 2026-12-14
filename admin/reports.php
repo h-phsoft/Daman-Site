@@ -5,7 +5,6 @@ $ADMIN_ACTIVE  = 'reports';
 $TABLE         = 'reports';
 $REDIRECT      = 'reports.php';
 $TITLE_SINGULAR = 'تقرير';
-$REPORT_MAX = 10 * 1024 * 1024; // 10MB للتقارير PDF
 $FIELDS = [
     ['name' => 'title',        'label' => 'عنوان التقرير', 'type' => 'text'],
     ['name' => 'file_path',    'label' => 'ملف التقرير (PDF)', 'type' => 'file', 'upload' => 'reports'],
