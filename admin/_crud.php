@@ -120,6 +120,9 @@ function admin_handle_crud(string $table, array $fields, string $redirect): void
         } else {
             if (isset(SORTABLE_TABLES[$table])) {
                 $data['sort_order'] = next_sort($table);
+            } elseif (table_has_column($table, 'sort_order')) {
+                // قواعد بيانات أقدم: العمود موجود وإلزامي رغم أن الجدول يُرتَّب بالتاريخ
+                $data['sort_order'] = (int)fetchValue("SELECT COALESCE(MAX(`sort_order`),0)+1 FROM `$table`");
             }
             if ($table === 'news') {
                 // رابط الخبر يُولَّد من العنوان مرة واحدة ويبقى ثابتًا عند التعديل

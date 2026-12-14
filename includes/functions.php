@@ -403,6 +403,24 @@ function move_item(string $table, int $id, string $direction): bool
     return true;
 }
 
+/**
+ * هل يحتوي الجدول على العمود؟ (يُستخدم لقواعد بيانات أقدم من schema.sql،
+ * مثل جدول news الذي قد يحمل عمود sort_order إلزاميًا بلا قيمة افتراضية)
+ */
+function table_has_column(string $table, string $column): bool
+{
+    static $cache = [];
+    $key = $table . '.' . $column;
+    if (!array_key_exists($key, $cache)) {
+        $cache[$key] = (int)fetchValue(
+            'SELECT COUNT(*) FROM information_schema.COLUMNS
+              WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND COLUMN_NAME = ?',
+            [$table, $column]
+        ) > 0;
+    }
+    return $cache[$key];
+}
+
 function next_sort(string $table): int
 {
     if (!isset(SORTABLE_TABLES[$table])) return 0;
